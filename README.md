@@ -63,3 +63,8 @@ git add .
 git commit -m "Update site content"
 git push
 ```
+
+### Brand & Share Assets (`public/`)
+- `favicon.svg` / `favicon.ico` — browser tab icon (house emblem)
+- `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest` — phone home-screen icons
+- `og-image.png` — 1200×630 link-preview card shown when the site is shared (Instagram, iMessage, Facebook, etc.). Share text lives in `src/layouts/Layout.astro`.

@@ -7,6 +7,12 @@ const {
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
+const site = Astro.site ?? new URL('https://buyorsalehouse.com');
+const canonicalUrl = new URL(currentPath, site).href;
+const ogImage = new URL('/og-image.png', site).href;
+const shareTitle = `${siteInfo.shortGroup} — Sell Your Home for a Flat Fee | Tampa Bay`;
+const shareDescription =
+  'Full-service home selling for a transparent flat fee — from $2,900. Keep thousands more in equity, backed by a 6-Month Confidence Guarantee.';
 
 const navLinks = [
   { name: 'Home', href: '/' },
@@ -24,6 +30,32 @@ const navLinks = [
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Icons -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#163024" />
+
+    <!-- Link previews (Instagram, iMessage, Facebook, WhatsApp, LinkedIn, X) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={`${siteInfo.shortGroup} — ${siteInfo.brand}`} />
+    <meta property="og:title" content={shareTitle} />
+    <meta property="og:description" content={shareDescription} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:secure_url" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Easy Realty — Sell your home for a flat fee. Flat fees from $2,900." />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={shareTitle} />
+    <meta name="twitter:description" content={shareDescription} />
+    <meta name="twitter:image" content={ogImage} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -54,8 +86,12 @@ const navLinks = [
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         <!-- Brand Logo -->
         <a href="/" class="flex items-center gap-3 group">
-          <div class="w-10 h-10 bg-forest text-stone-paper flex items-center justify-center font-display font-extrabold text-lg tracking-tighter border border-ink group-hover:bg-ink transition-colors">
-            ER
+          <div class="w-11 h-11 border border-ink shadow-[3px_3px_0px_0px_#141514] group-hover:shadow-[3px_3px_0px_0px_#2B5B44] transition-shadow shrink-0">
+            <svg class="w-full h-full block" viewBox="0 0 64 64" aria-hidden="true">
+              <rect width="64" height="64" fill="#163024" />
+              <path d="M9 31.5 L32 11 L55 31.5" fill="none" stroke="#8FD3AE" stroke-width="6.5" stroke-linejoin="miter" stroke-linecap="square" />
+              <path d="M17 33 L32 19.8 L47 33 V53 H36.5 V41 H27.5 V53 H17 Z" fill="#F6F4EF" />
+            </svg>
           </div>
           <div>
             <span class="font-display font-extrabold text-xl tracking-tight text-ink block leading-none">
@@ -171,8 +207,12 @@ const navLinks = [
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 grid grid-cols-1 md:grid-cols-12 gap-12">
         <div class="md:col-span-5 space-y-4">
           <div class="flex items-center gap-3">
-            <div class="w-9 h-9 bg-forest text-stone-paper flex items-center justify-center font-display font-extrabold text-base border border-white/30">
-              ER
+            <div class="w-10 h-10 border border-white/30 shrink-0">
+              <svg class="w-full h-full block" viewBox="0 0 64 64" aria-hidden="true">
+              <rect width="64" height="64" fill="#163024" />
+              <path d="M9 31.5 L32 11 L55 31.5" fill="none" stroke="#8FD3AE" stroke-width="6.5" stroke-linejoin="miter" stroke-linecap="square" />
+              <path d="M17 33 L32 19.8 L47 33 V53 H36.5 V41 H27.5 V53 H17 Z" fill="#F6F4EF" />
+            </svg>
             </div>
             <div>
               <span class="font-display font-extrabold text-xl tracking-tight text-white block leading-none">
