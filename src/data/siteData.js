@@ -13,7 +13,7 @@ export const siteInfo = {
   email: 'russellsunshinerealty@gmail.com',
   office: 'Tampa Bay Area • Easy Realty Real Estate Services',
   hours: 'Mon – Sat: 8:00 AM – 7:00 PM',
-  portrait: '/images/realtor-portrait.png',
+  heroImage: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=85',
 };
 
 export const flatFeeTiers = [
@@ -88,7 +88,7 @@ export const fullServicePillars = [
   {
     title: 'Massive Exposure',
     description:
-      'Full MLS listing plus automatic syndication to Zillow, Realtor.com, and all major real estate platforms.',
+      'Targeted online marketing, social media promotion, and direct buyer outreach to put your home in front of serious buyers.',
   },
   {
     title: 'Total Representation',
@@ -164,7 +164,7 @@ export const coreCapabilities = [
     linkHref: '/sell',
     highlights: [
       'Flat fees starting at $2,900 — save $10,000+ in equity',
-      'Full MLS, Zillow & Realtor.com exposure + pro media',
+      'Wide online exposure + professional media',
       '6-Month Confidence Guarantee ($750 retainer refund)',
     ],
   },
@@ -173,12 +173,12 @@ export const coreCapabilities = [
     title: 'Direct Cash Sales & Fast Closings',
     audience: 'For As-Is Property Owners',
     description:
-      'Need to sell immediately without listing on the MLS or making repairs? We also structure direct cash offers and rapid closings tailored to your timeline.',
+      'Need to sell immediately without a public listing or making repairs? We also structure direct cash offers and rapid closings tailored to your timeline.',
     linkText: 'Request an Offer or Valuation',
     linkHref: '/sell#seller-intake',
     highlights: [
       'Sell 100% as-is with zero repairs or staging',
-      'Compare a flat-fee MLS listing vs. an instant cash offer',
+      'Compare a flat-fee listing vs. a direct cash offer',
       'No hidden brokerage surcharges or surprise fees',
     ],
   },

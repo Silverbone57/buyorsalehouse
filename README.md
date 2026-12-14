@@ -12,10 +12,10 @@ Every file inside `src/pages/` automatically becomes a page on the live website:
 
 | Page | File Path | What It Does |
 | :--- | :--- | :--- |
-| **Home** (`/`) | `src/pages/index.astro` | Hero with portrait, $600K savings banner, 7 Flat-Fee pricing tiers, 6-Month Confidence Guarantee, "What Full Service Means", Coming Soon listings preview, and quick inquiry form. |
+| **Home** (`/`) | `src/pages/index.astro` | Hero with home image, $600K savings banner, 7 Flat-Fee pricing tiers, 6-Month Confidence Guarantee, "What Full Service Means", Coming Soon listings preview, and quick inquiry form. |
 | **Flat-Fee Selling** (`/sell`) | `src/pages/sell.astro` | Full breakdown of the Flat-Fee Full-Service model (`$2,900+` tiers), payment breakdown (`$1,500` retainer / `$225` media / balance at closing), 6-Month Refund Guarantee, and seller valuation intake form. |
 | **Properties** (`/properties`) | `src/pages/properties.astro` | Property portfolio grid with interactive category filter tabs (**All**, **Residential**, **Commercial**, **Land & Development**). Currently set to **"Coming Soon"** cards. |
-| **Services & Investors** (`/services`) | `src/pages/services.astro` | Overview of all 3 core divisions: Flat-Fee MLS Selling, Direct As-Is Cash Offers, and Commercial / Land Joint-Venture Development. |
+| **Services & Investors** (`/services`) | `src/pages/services.astro` | Overview of all 3 core divisions: Flat-Fee Full-Service Selling, Direct As-Is Cash Offers, and Commercial / Land Joint-Venture Development. |
 | **About & Contact** (`/contact`) | `src/pages/contact.astro` | Easy Realty philosophy (*"People Over Percentages"*), direct phone/email channels, and direct message form. |
 
 ---
@@ -33,7 +33,7 @@ Everything lives in **one central file**:
   - `properties` — All property cards shown on the Home page and Properties page.
 
 ### Photos & Assets
-- **`public/images/realtor-portrait.png`** — Main Easy Realty portrait photo. To add property photos later, drop them into `public/images/` and reference them in `src/data/siteData.js` as `/images/your-photo.jpg`.
+- To add property photos, drop them into `public/images/` and reference them in `src/data/siteData.js` as `/images/your-photo.jpg`.
 
 ---
 
