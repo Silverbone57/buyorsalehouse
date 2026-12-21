@@ -68,3 +68,9 @@ git push
 - `favicon.svg` / `favicon.ico` — browser tab icon (house emblem)
 - `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest` — phone home-screen icons
 - `og-image.png` — 1200×630 link-preview card shown when the site is shared (Instagram, iMessage, Facebook, etc.). Share text lives in `src/layouts/Layout.astro`.
+
+### Form Leads (Cloudflare D1)
+- The Sell and Contact forms post to `/api/lead`, handled by `worker/index.js`, which saves each lead into the free Cloudflare D1 database `buyorsalehouse-leads` (table `leads`). No email is sent yet.
+- View leads in the Cloudflare dashboard: Storage & databases > D1 > `buyorsalehouse-leads` > Tables > `leads`.
+- `wrangler.jsonc` holds the Worker config; `db/schema.sql` is the table definition.
+- Headline font: Bricolage Grotesque (set in `tailwind.config.mjs` and loaded in `src/layouts/Layout.astro`).
