@@ -7,9 +7,6 @@ import { siteInfo } from '../data/siteData.js';
   <!-- Header Banner -->
   <section class="bg-forest text-stone-paper border-b-2 border-ink py-14 sm:py-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <p class="text-xs font-bold uppercase tracking-widest text-stone-warm/75 mb-2">
-        {siteInfo.groupName} • {siteInfo.region}
-      </p>
       <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-white tracking-tight max-w-3xl">
         People Over Percentages. Direct Conversations.
       </h1>
@@ -39,14 +36,11 @@ import { siteInfo } from '../data/siteData.js';
         </div>
 
         <div>
-          <p class="text-xs font-bold uppercase tracking-widest text-forest mb-2">
-            Our Philosophy
-          </p>
           <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-ink">
             Keep More of Your Equity Without Sacrificing Full Service
           </h3>
           <p class="text-sm sm:text-base text-ink-muted mt-3 leading-relaxed">
-            At <strong>{siteInfo.groupName}</strong> (<strong>{siteInfo.brand}</strong>), we put people over percentages. Traditional percentage commissions penalize homeowners as property values grow. We deliver professional photography, targeted marketing, skilled negotiation, and closing support for a transparent flat fee—backed by our 6-Month Confidence Guarantee.
+            At <strong>{siteInfo.groupName}</strong> (<strong>{siteInfo.brand}</strong>), we put people over percentages. Traditional percentage commissions penalize homeowners as property values grow. We deliver professional photography, targeted marketing, skilled negotiation, and closing support for a transparent flat fee, backed by our 6-Month Confidence Guarantee.
           </p>
         </div>
 
@@ -90,6 +84,9 @@ import { siteInfo } from '../data/siteData.js';
           </p>
 
           <form id="contact-form" class="space-y-5">
+            <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
+              <label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+            </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-bold uppercase tracking-wider text-ink mb-1.5">
@@ -175,6 +172,13 @@ import { siteInfo } from '../data/siteData.js';
             >
               ✓ Message received! Easy Realty will get back to you shortly.
             </div>
+            <div
+              id="contact-error"
+              class="hidden p-4 bg-white border-2 border-ink text-ink text-sm font-semibold"
+              role="alert"
+            >
+              We couldn’t send that just now. Please try again, or call us at {siteInfo.phone}.
+            </div>
           </form>
         </div>
       </div>
@@ -182,6 +186,7 @@ import { siteInfo } from '../data/siteData.js';
   </section>
 
   <script>
+    import { wireLeadForm, selectedText } from '../scripts/lead-form.js';
     const params = new URLSearchParams(window.location.search);
     const propParam = params.get('property');
     const interestParam = params.get('interest');
@@ -198,14 +203,21 @@ import { siteInfo } from '../data/siteData.js';
     if (nameParam && nameInput) nameInput.value = nameParam;
     if (contactParam && contactInput) contactInput.value = contactParam;
 
-    const form = document.getElementById('contact-form');
-    const success = document.getElementById('contact-success');
-    if (form && success) {
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        success.classList.remove('hidden');
-        form.reset();
-      });
-    }
+    wireLeadForm({
+      formId: 'contact-form',
+      successId: 'contact-success',
+      errorId: 'contact-error',
+      source: 'contact',
+      build: (form) => {
+        const f = form.elements;
+        return {
+          name: f.name.value,
+          contact: f.contact.value,
+          topic: selectedText(form, 'interest'),
+          property_address: f.property.value,
+          message: f.message.value,
+        };
+      },
+    });
   </script>
 </Layout>

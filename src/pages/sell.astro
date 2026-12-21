@@ -12,14 +12,11 @@ import {
   <!-- Header Banner -->
   <section class="bg-forest text-stone-paper border-b-2 border-ink py-14 sm:py-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="inline-flex items-center gap-2 px-3 py-1 bg-stone-paper text-forest text-xs font-extrabold uppercase tracking-widest mb-4 border border-ink">
-        Limited Time Offer • People Over Percentages
-      </div>
       <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-white tracking-tight max-w-4xl">
         Full-Service Home Selling. Transparent Flat Fee. Keep More of Your Equity.
       </h1>
       <p class="text-stone-warm/90 max-w-2xl text-base sm:text-lg mt-4 leading-relaxed">
-        Traditional percentage commissions rise when home values rise. Our flat-fee model helps Tampa Bay sellers keep thousands more in equity while receiving 100% full-service representation from listing to closing—or choose an instant as-is cash offer if you need to sell immediately.
+        Traditional percentage commissions rise when home values rise. Our flat-fee model helps Tampa Bay sellers keep thousands more in equity while receiving 100% full-service representation from listing to closing, or choose an instant as-is cash offer if you need to sell immediately.
       </p>
     </div>
   </section>
@@ -28,7 +25,7 @@ import {
   <section class="bg-ink text-stone-paper border-b-2 border-ink">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col md:flex-row items-center justify-between gap-4">
       <p class="text-sm sm:text-base font-medium text-stone-warm">
-        <strong class="text-white">Example ($600K Home):</strong> 3% listing-side commission is <span class="line-through">$18,000</span> — our flat fee is <strong class="text-white">$7,900</strong>.
+        <strong class="text-white">Example ($600K Home):</strong> 3% listing-side commission is <span class="line-through">$18,000</span>, our flat fee is <strong class="text-white">$7,900</strong>.
       </p>
       <p class="font-display text-lg font-extrabold text-emerald-300">
         Potential Equity Savings: $10,100
@@ -41,9 +38,6 @@ import {
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-4">
         <div>
-          <p class="text-xs font-bold uppercase tracking-widest text-forest mb-1">
-            Transparent Flat-Fee Pricing
-          </p>
           <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-ink">
             Select Your Home Value Range
           </h2>
@@ -83,7 +77,7 @@ import {
             $1M+ Homes & Estates
           </span>
           <h3 class="font-display text-2xl font-extrabold text-ink">
-            At Request — Total Fee Custom Quoted
+            At Request: Total Fee Custom Quoted
           </h3>
         </div>
         <p class="text-xs text-ink-muted max-w-md">
@@ -100,9 +94,6 @@ import {
       <div class="lg:col-span-6 space-y-10">
         <!-- How It Works -->
         <div>
-          <p class="text-xs font-bold uppercase tracking-widest text-forest mb-2">
-            Simple & Predictable
-          </p>
           <h2 class="font-display text-3xl font-extrabold text-ink">
             How the Flat-Fee Structure Works
           </h2>
@@ -130,7 +121,7 @@ import {
             We Win When You Win
           </h3>
           <p class="text-sm sm:text-base text-stone-warm/90 mt-2 leading-relaxed">
-            If the property does not sell within 6 months, <strong>50% of the initial marketing deposit is refunded — that is $750 back.</strong>
+            If the property does not sell within 6 months, <strong>50% of the initial marketing deposit is refunded. That is $750 back.</strong>
           </p>
         </div>
 
@@ -145,7 +136,7 @@ import {
                 {siteInfo.groupName} • {siteInfo.phone}
               </p>
               <p class="text-xs text-ink-muted mt-1">
-                Complete representation from listing to closing — or ask us for a direct as-is cash offer if you'd rather skip a public listing.
+                Complete representation from listing to closing, or ask us for a direct as-is cash offer if you'd rather skip a public listing.
               </p>
             </div>
           </div>
@@ -168,9 +159,6 @@ import {
       <!-- Right Column: Seller Valuation / Flat-Fee Listing Request Form -->
       <div class="lg:col-span-6">
         <div class="border-2 border-ink bg-white p-8 sm:p-10 shadow-[8px_8px_0px_0px_#163024]">
-          <span class="inline-block text-xs font-bold uppercase tracking-widest bg-forest text-white px-3 py-1 mb-3">
-            Start Your Sale • Keep Your Equity
-          </span>
           <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-ink">
             Request Flat-Fee Listing or Direct Cash Offer
           </h2>
@@ -179,6 +167,9 @@ import {
           </p>
 
           <form id="seller-form" class="space-y-4">
+            <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
+              <label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+            </div>
             <div>
               <label class="block text-xs font-bold uppercase tracking-wider text-ink mb-1.5">
                 How Would You Like to Sell? *
@@ -306,6 +297,13 @@ import {
             >
               ✓ Thank you! Your property details have been received. Easy Realty will contact you shortly, or you can call us now at {siteInfo.phone}.
             </div>
+            <div
+              id="seller-error"
+              class="hidden p-4 bg-white border-2 border-ink text-ink text-sm font-semibold"
+              role="alert"
+            >
+              We couldn’t send that just now. Please try again, or call us at {siteInfo.phone}.
+            </div>
           </form>
         </div>
       </div>
@@ -313,14 +311,23 @@ import {
   </section>
 
   <script>
-    const form = document.getElementById('seller-form');
-    const success = document.getElementById('seller-success');
-    if (form && success) {
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        success.classList.remove('hidden');
-        form.reset();
-      });
-    }
+    import { wireLeadForm, selectedText } from '../scripts/lead-form.js';
+    wireLeadForm({
+      formId: 'seller-form',
+      successId: 'seller-success',
+      errorId: 'seller-error',
+      source: 'sell',
+      build: (form) => {
+        const f = form.elements;
+        return {
+          name: f.name.value,
+          contact: `${f.phone.value} | ${f.email.value}`,
+          topic: selectedText(form, 'sellingMethod'),
+          property_address: f.address.value,
+          price_range: selectedText(form, 'valueTier'),
+          message: `Timeline: ${selectedText(form, 'timeline')}${f.notes.value ? '\n' + f.notes.value : ''}`,
+        };
+      },
+    });
   </script>
 </Layout>

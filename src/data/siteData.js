@@ -1,5 +1,5 @@
 // ============================================================================
-// SITE DATA — Edit properties, flat-fee pricing, services, or company info here!
+// SITE DATA — Edit properties, flat-fee pricing, services, or company info here.
 // Any changes here automatically update across all pages on the site.
 // ============================================================================
 
@@ -8,7 +8,7 @@ export const siteInfo = {
   groupName: 'Easy Realty Real Estate Services',
   shortGroup: 'Easy Realty',
   region: 'Tampa Bay & Surrounding Florida Markets',
-  tagline: 'Full-Service Flat-Fee Home Selling, Direct Acquisitions & Commercial Real Estate — Easy Realty',
+  tagline: 'Full-Service Flat-Fee Home Selling, Direct Acquisitions & Commercial Real Estate | Easy Realty',
   phone: '(727) 643-6173',
   email: 'russellsunshinerealty@gmail.com',
   office: 'Tampa Bay Area • Easy Realty Real Estate Services',
@@ -105,12 +105,12 @@ export const fullServicePillars = [
 export const properties = [
   {
     id: 'residential-listing-coming-soon',
-    title: 'Tampa Bay Residential Listing — Coming Soon',
+    title: 'Tampa Bay Residential Listing',
     category: 'Residential',
     status: 'Coming Soon',
     featured: true,
     location: 'Tampa Bay Area • Residential Portfolio',
-    price: 'Coming Soon',
+    price: 'Price TBA',
     specs: {
       beds: 'Single-Family',
       baths: 'Turnkey',
@@ -121,12 +121,12 @@ export const properties = [
   },
   {
     id: 'commercial-asset-coming-soon',
-    title: 'Commercial & Multi-Family Asset — Coming Soon',
+    title: 'Commercial & Multi-Family Asset',
     category: 'Commercial',
     status: 'Coming Soon',
     featured: true,
     location: 'Tampa Bay Commercial Corridor',
-    price: 'Coming Soon',
+    price: 'Price TBA',
     specs: {
       beds: 'Commercial',
       baths: 'Investment',
@@ -137,12 +137,12 @@ export const properties = [
   },
   {
     id: 'land-development-coming-soon',
-    title: 'Land & Development Parcel — Coming Soon',
+    title: 'Land & Development Parcel',
     category: 'Land & Development',
     status: 'Coming Soon',
     featured: true,
     location: 'Florida Growth & Development Track',
-    price: 'Coming Soon',
+    price: 'Price TBA',
     specs: {
       beds: 'Land / Lot',
       baths: 'Development',
@@ -163,7 +163,7 @@ export const coreCapabilities = [
     linkText: 'See Flat-Fee Pricing Tiers',
     linkHref: '/sell',
     highlights: [
-      'Flat fees starting at $2,900 — save $10,000+ in equity',
+      'Flat fees starting at $2,900, save $10,000+ in equity',
       'Wide online exposure + professional media',
       '6-Month Confidence Guarantee ($750 retainer refund)',
     ],
